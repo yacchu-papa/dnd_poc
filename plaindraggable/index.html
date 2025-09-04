@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1, maximum-scale=1">
+<script src="jquery.js"></script>
+<script src="plain-draggable.min.js"></script>
+<script>
+    ;(function ($, window, document, undefined) {
+        var i = 0;
+        $(function () {
+            var dragFlag = false;
+            draggable = new PlainDraggable(document.getElementById('movableMenu'));
+            draggable.containment = {left: 0, top: 0, width: "100%", height: "100%"};
+            draggable.onMove = function(newPosition) {
+                dragFlag = true;
+            }
+
+            $("#movableMenu").bind("click", function(){
+                if(!dragFlag) {
+                    alert("click")
+                }
+                dragFlag = false;
+            })
+        });
+    }(jQuery, this, this.document));
+</script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+body {
+    background: #dfd;
+    font: 30px sans-serif;
+}
+
+#movableMenu {
+    top: 100px;
+    left: 0px;
+    width: 200px;
+    height: 200px;
+    background: #fcc;
+    position: absolute;
+    background: url(200x200.png) no-repeat left top;
+}
+#wrap {
+    width: 100vw;
+    height: 100vh;
+}
+</style>
+</head>
+
+<body>
+<div id="wrap">
+<p>あああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ</p>
+<div id="movableMenu"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1, maximum-scale=1">
+<script src="jquery.js"></script>
+<script>
+    ;(function ($, window, document, undefined) {
+        var pointerStart, pointerMove, pointerEnd;
+        var isDragging = false;
+        var pointerCoordinates = {x: 0, y: 0};
+        var relativeCoordinates = {x: 0, y: 0};
+        var startCoordinates = {x: 0, y: 0};
+
+        // ポインターイベントを判定
+        var checkAvailablePointerEvent = function() {
+            var ua = navigator.userAgent.toLowerCase();
+            if (ua.indexOf('iphone') !== -1 || ua.indexOf('ipad') !== -1 || ua.indexOf('ipod') !== -1 || ua.indexOf('android') !== -1) {
+                // touch系デバイス
+                pointerStart = 'touchstart';
+                pointerMove = 'touchmove';
+                pointerEnd = 'touchend';
+            } else {
+                // 非touch系デバイスならponterEventに対応しているかどうかで分岐
+                pointerStart = window.PointerEvent ? 'pointerdown' : 'mousedown';
+                pointerMove = window.PointerEvent ? 'pointermove' : 'mousemove';
+                pointerEnd = window.PointerEvent ? 'pointerup' : 'mouseup';
+            }
+        }
+
+        // ポインタの絶対座標を更新
+        var updatePointerCoordinates = function(e) {
+            if (pointerStart === 'touchstart') {
+                pointerCoordinates.x = e.originalEvent.touches[0].pageX ? e.originalEvent.touches[0].pageX : e.pageX;
+                pointerCoordinates.y = e.originalEvent.touches[0].pageY ? e.originalEvent.touches[0].pageY : e.pageY;
+            } else {
+                pointerCoordinates.x = e.originalEvent.pageX ? e.originalEvent.pageX : e.pageX;
+                pointerCoordinates.y = e.originalEvent.pageY ? e.originalEvent.pageY : e.pageY;
+            }
+        }
+
+        // 要素内での相対座標を更新
+        var updateRelativeCoordinates = function(menuElement) {
+            var rect = menuElement.getBoundingClientRect();
+
+            // スクロール量を考慮
+            var scrollX = Math.round($(window).scrollLeft());
+            var scrollY = Math.round($(window).scrollTop());
+            relativeCoordinates.x = Math.round(pointerCoordinates.x - (rect.left + scrollX));
+            relativeCoordinates.y = Math.round(pointerCoordinates.y - (rect.top + scrollY));
+        }
+
+        $(function () {
+            // 動かせるメニュー要素
+            var $movableMenu = $('#movableMenu');
+
+            // マルチブラウザ対応のために利用可能なポインターイベントを判定
+            checkAvailablePointerEvent();
+
+            // ドラッグ中フラグを初期化
+            isDragging = false;
+
+            $movableMenu.on(pointerStart, function (e) {
+                e.preventDefault();
+
+                // ポインタ・相対座標更新
+                updatePointerCoordinates(e);
+                updateRelativeCoordinates(this);
+
+                // 開始地点の座標を保存
+                startCoordinates.x = pointerCoordinates.x;
+                startCoordinates.y = pointerCoordinates.y;
+
+                // ドラッグ開始
+                isDragging = true;
+            });
+
+            $(document).on(pointerMove, function (e) {
+                if (isDragging) {
+                    e.preventDefault();
+
+                    // ポインタ座標更新
+                    updatePointerCoordinates(e);
+
+                    var positionX = pointerCoordinates.x - relativeCoordinates.x;
+                    var contentsWidth = Math.max.apply( null, [window.innerWidth, document.body.clientWidth , document.body.scrollWidth, document.documentElement.scrollWidth, document.documentElement.clientWidth] );
+                    var maxX = contentsWidth - 200;
+                    if(positionX < 0) {
+                        positionX = 0;
+                    }else if(positionX > maxX){
+                        positionX = maxX;
+                    }
+
+                    var positionY = pointerCoordinates.y - relativeCoordinates.y;
+                    var contentsHeight = Math.max.apply( null, [window.innerHeight, document.body.clientHeight , document.body.scrollHeight, document.documentElement.scrollHeight, document.documentElement.clientHeight] );
+                    var maxY = contentsHeight - 200;
+                    if(positionY < 0) {
+                        positionY = 0;
+                    }else if(positionY > maxY){
+                        positionY = maxY;
+                    }
+
+                    // メニュー要素の位置移動
+                    $movableMenu.css({
+                        left: positionX,
+                        top: positionY
+                    });
+                }
+            });
+
+            $(document).on(pointerEnd, function (e) {
+                if(isDragging) {
+                    // 開始地点の座標と移動後の座標にほぼ差異がないならメニューを開く
+                    var sumStart = startCoordinates.x + startCoordinates.y;
+                    var sumCurrent = pointerCoordinates.x + pointerCoordinates.y;
+
+                    if(Math.abs(sumStart - sumCurrent) < 5) {
+                        console.log('menu open');
+                    }
+                }
+                // ドラッグ終了
+                isDragging = false;
+            });
+        });
+    }(jQuery, this, this.document));
+</script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+body {
+    background: #dfd;
+    font: 30px sans-serif;
+}
+
+#movableMenu {
+    top: 100px;
+    left: 0px;
+    width: 200px;
+    height: 200px;
+    background: #fcc;
+    position: absolute;
+    background: url(200x200.png) no-repeat left top;
+}
+</style>
+</head>
+
+<body>
+<p>あああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ</p>
+<div id="movableMenu"></div>
+</body>
+</html>

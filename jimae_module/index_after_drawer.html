@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1, maximum-scale=1">
+<script src="jquery.js"></script>
+<script src="dnd_drawer.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+body {
+    background: #dfd;
+    font: 30px sans-serif;
+}
+
+#movableMenu {
+    top: 100px;
+    left: 0px;
+    width: 200px;
+    height: 200px;
+    background: #fcc;
+    position: absolute;
+    background: url(200x200.png) no-repeat left top;
+    opacity: 0.8;
+}
+
+#movableMenu.is-dragging {
+    opacity: 1;
+}
+</style>
+</head>
+
+<body>
+<p>あああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ</p>
+<div id="movableMenu" aria-controls="drawer" aria-expanded="false"></div>
+
+<div id="drawer" class="drawer" aria-expanded="true">
+<div class="drawer-backdrop js-backdrop"></div>
+<button type="button" class="drawer-close" aria-controls="drawer" aria-expanded="false">×</button>
+<nav class="drawer-nav nav">
+<ul class="nav-list">
+    <li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li><li class="nav-item"><a href="#" class="nav-link">アイテム 1</a></li>
+<!-- 以下繰り返し -->
+</ul>
+</nav>
+</div>
+<style>
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.drawer-close {
+    position: absolute;
+    top: 0;
+    left: 90%;
+    font-size: 60px;
+}
+
+.drawer-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.drawer-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 90%;
+  background: #fff;
+}
+
+.nav {
+  overflow: auto;
+}
+
+.drawer[aria-expanded] {
+  transition-property: visibility;
+  transition-duration: 0.25s;
+}
+
+.drawer[aria-expanded] .drawer-backdrop {
+  transition-property: opacity;
+  transition-duration: 0.25s;
+  transition-timing-function: linear;
+}
+
+.drawer[aria-expanded] .drawer-nav {
+  transition-property: transform;
+  transition-duration: 0.25s;
+  transition-timing-function: ease;
+}
+
+.drawer[aria-expanded] .drawer-close {
+  transition-property: left;
+  transition-duration: 0.25s;
+  transition-timing-function: ease;
+}
+
+/* 開いているとき */
+.drawer[aria-expanded="true"] {
+  visibility: visible;
+}
+
+.drawer[aria-expanded="true"] .drawer-backdrop {
+  opacity: 1;
+}
+
+.drawer[aria-expanded="true"] .drawer-nav {
+  transform: translateX(0);
+}
+
+/* 閉じているとき */
+.drawer[aria-expanded="false"] {
+  visibility: hidden;
+}
+
+.drawer[aria-expanded="false"] .drawer-backdrop {
+  opacity: 0;
+}
+
+.drawer[aria-expanded="false"] .drawer-nav {
+  transform: translateX(-100%);
+}
+
+.drawer[aria-expanded="false"] .drawer-close {
+  left: 0;
+}
+</style>
+
+</body>
+</html>
